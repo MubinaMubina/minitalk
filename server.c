@@ -6,7 +6,7 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 13:15:29 by mmubina           #+#    #+#             */
-/*   Updated: 2026/01/26 17:21:01 by mmubina          ###   ########.fr       */
+/*   Updated: 2026/01/30 18:43:46 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,25 @@
 
 void	handler(int sig, siginfo_t *info, void *context)
 {
-	static t_data	data = {0, 0};
+	static unsigned char	c = 0;
+	static int				bits = 0;
 
 	(void)context;
 	if (sig == SIGUSR1)
-		data.character = (data.character << 1) | 0;
+		c = (c << 1) | 0;
 	else if (sig == SIGUSR2)
-		data.character = (data.character << 1) | 1;
-	data.bits++;
-	if (data.bits == 8)
+		c = (c << 1) | 1;
+	bits++;
+	if (bits == 8)
 	{
-		write(1, &data.character, 1);
-		if (data.character == '\0')
+		write(1, &c, 1);
+		if (c == '\0')
 			write(1, "\n", 1);
-		data.character = 0;
-		data.bits = 0;
+		c = 0;
+		bits = 0;
 	}
-	kill(info->si_pid, SIGUSR1);
+	if (info->si_pid > 0)
+		kill(info->si_pid, SIGUSR1);
 }
 
 int	main(void)

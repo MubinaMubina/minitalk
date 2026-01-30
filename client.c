@@ -6,15 +6,18 @@
 /*   By: mmubina <mmubina@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/23 13:15:57 by mmubina           #+#    #+#             */
-/*   Updated: 2026/01/26 17:21:06 by mmubina          ###   ########.fr       */
+/*   Updated: 2026/01/30 16:18:53 by mmubina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minitalk.h"
 
+volatile sig_atomic_t	g_ack_received = 0;
+
 void	ack_handler(int sig)
 {
 	(void)sig;
+	g_ack_received = 1;
 }
 
 void	send_char(pid_t server_pid, unsigned char c)
@@ -24,11 +27,15 @@ void	send_char(pid_t server_pid, unsigned char c)
 	bit = 7;
 	while (bit >= 0)
 	{
+		g_ack_received = 0;
 		if ((c >> bit) & 1)
 			kill(server_pid, SIGUSR2);
 		else
 			kill(server_pid, SIGUSR1);
-		pause();
+		while (!g_ack_received)
+		{
+			pause();
+		}
 		bit--;
 	}
 }
