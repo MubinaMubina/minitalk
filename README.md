@@ -1,5 +1,3 @@
-*This project has been created as part of the 42 curriculum by mmubina.*
-
 # Minitalk
 
 ## Description
@@ -91,7 +89,6 @@ The message will appear on the server terminal.
 -  Proper error handling and validation
 -  No memory leaks
 -  Single global variable per program (justified by signal handler    requirements)
--  Compliant with 42 Norm coding standards
 
 ## Testing
 
@@ -134,9 +131,6 @@ All messages will be received and displayed correctly in order.
 - [Inter-Process Communication (IPC)](https://www.geeksforgeeks.org/introduction-of-inter-process-communication-ipc/)
 - [POSIX Signals Overview](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/signal.h.html)
 
-### 42 Norm
-- [42 Norm Documentation](https://github.com/42School/norminette)
-
 ## AI Usage
 
 AI was used to:
@@ -145,7 +139,7 @@ AI was used to:
 - **Documentation**: Assisted in writing clear and concise README and code comments
 - **Debugging**: Provided guidance on common signal handling pitfalls and timing issues
 
-All AI-generated code was thoroughly reviewed, tested, and modified to ensure compliance with project requirements and the 42 Norm. Full understanding of the signal-based communication mechanism was maintained throughout the implementation.
+All AI-generated code was thoroughly reviewed, tested, and modified to ensure compliance with project requirements. Full understanding of the signal-based communication mechanism was maintained throughout the implementation.
 
 ### Server Acknowledgment
 The server sends a `SIGUSR1` acknowledgment signal to the client after receiving each bit, enabling synchronization and ensuring reliable delivery.
